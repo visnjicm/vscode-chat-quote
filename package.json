@@ -1,0 +1,32 @@
+{
+  "name": "chat-quote",
+  "displayName": "Chat Quote",
+  "description": "Quote selected text from a chat answer into the chat input as Markdown.",
+  "version": "0.0.2",
+  "publisher": "visnjicm",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/visnjicm/vscode-chat-quote.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "chatQuote.quoteSelection",
+        "title": "Quote Selection in Chat"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "chatQuote.quoteSelection",
+        "key": "ctrl+alt+q",
+        "when": "inChat && !inChatInput"
+      }
+    ]
+  }
+}

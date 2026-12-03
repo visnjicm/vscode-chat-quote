@@ -1,0 +1,7 @@
+# Packaged extensions
+*.vsix
+
+# Code Sight scanner settings (local only)
+.codesight/
+
+node_modules/
