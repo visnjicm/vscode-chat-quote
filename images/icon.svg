@@ -17,7 +17,25 @@
     <text x="24" y="86">Here's the fix:</text>
     <rect x="19" y="97" width="128" height="29" rx="5" fill="#ADD6FF"/>
     <text x="24" y="118">use a mutex</text>
-    <text x="24" y="150">around the write.</text>
+  </g>
+  <g font-family="Selawik" font-weight="600" font-size="18" text-anchor="middle">
+    <g fill="#BBBBBB">
+      <rect x="22" y="136" width="50" height="28" rx="5"/>
+      <rect x="88" y="136" width="42" height="28" rx="5"/>
+      <rect x="146" y="136" width="30" height="28" rx="5"/>
+    </g>
+    <g fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5">
+      <rect x="22" y="133" width="50" height="28" rx="5"/>
+      <rect x="88" y="133" width="42" height="28" rx="5"/>
+      <rect x="146" y="133" width="30" height="28" rx="5"/>
+    </g>
+    <g fill="#616161">
+      <text x="47" y="153">Ctrl</text>
+      <text x="80" y="153" font-weight="400">+</text>
+      <text x="109" y="153">Alt</text>
+      <text x="138" y="153" font-weight="400">+</text>
+      <text x="161" y="153">Q</text>
+    </g>
   </g>
   <path fill="none" stroke="#007ACC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M158 111 C206 111 214 136 214 158 M206 151 L214 160 L222 151"/>
   <rect x="18" y="172" width="220" height="58" rx="12" fill="#FFFFFF" stroke="#0090F1" stroke-width="2.5"/>
