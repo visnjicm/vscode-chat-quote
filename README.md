@@ -38,6 +38,17 @@ code --install-extension chat-quote-0.0.2.vsix
 
 Use the `.vsix` file name that `vsce` prints, then reload VS Code.
 
+## Credits
+
+The icon includes the `chat-sparkle` icon from [Codicons](https://github.com/microsoft/vscode-codicons)
+by Microsoft, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was
+recoloured and resized.
+
+## Trademarks
+
+Not affiliated with or endorsed by Microsoft or GitHub. GitHub Copilot and Visual Studio Code are
+trademarks of the Microsoft group of companies.
+
 ## License
 
 [MIT](LICENSE)

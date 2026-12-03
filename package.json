@@ -1,11 +1,18 @@
 {
   "name": "chat-quote",
   "displayName": "Chat Quote",
-  "description": "Quote selected text from a chat answer into the chat input as Markdown.",
+  "description": "Quote text you highlight in a GitHub Copilot Chat answer into the chat input, keeping its Markdown.",
   "version": "0.0.2",
   "publisher": "visnjicm",
   "license": "MIT",
   "icon": "images/icon.png",
+  "keywords": [
+    "copilot",
+    "copilot chat",
+    "chat",
+    "quote",
+    "markdown"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/visnjicm/vscode-chat-quote.git"
