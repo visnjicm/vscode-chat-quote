@@ -126,6 +126,13 @@ function findMarkdown(markdown, selection, preferLast) {
   return balanceMarkers(markdown, start, end);
 }
 
+// A fence longer than any backtick run in the code, so the code cannot close it early.
+function fenceCode(code) {
+  const longestRun = Math.max(0, ...(code.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = '`'.repeat(Math.max(3, longestRun + 1));
+  return `${fence}\n${code}\n${fence}`;
+}
+
 function toBlockquote(text) {
   return text
     .replace(/^\s*\n/, '')
@@ -154,9 +161,23 @@ async function insertAtEndOfChatInput(text) {
   await vscode.commands.executeCommand('editor.action.insertSnippet', { snippet });
 }
 
-async function quoteSelection() {
+async function quoteCodeBlockSelection() {
+  // A chat code block is an embedded editor, so copyItem cannot see its selection. The editor copy
+  // command copies the highlighted code, or the whole block if nothing is highlighted.
+  const code = (await copyWith('editor.action.clipboardCopyAction')).replace(/\n+$/, '');
+  if (code.trim() === '') {
+    return false;
+  }
+  await insertAtEndOfChatInput(toBlockquote(fenceCode(code)));
+  return true;
+}
+
+async function quoteSelection(args) {
   const previous = await vscode.env.clipboard.readText();
   try {
+    if (args?.codeBlock && (await quoteCodeBlockSelection())) {
+      return;
+    }
     // Internal command: copies the highlighted text in the chat answer, or the whole answer if none.
     let selection = await copyWith('workbench.action.chat.copyItem');
     if (selection.trim() === '') {
@@ -182,9 +203,9 @@ async function quoteSelection() {
 
 function activate(context) {
   context.subscriptions.push(
-    vscode.commands.registerCommand('chatQuote.quoteSelection', async () => {
+    vscode.commands.registerCommand('chatQuote.quoteSelection', async (args) => {
       try {
-        await quoteSelection();
+        await quoteSelection(args);
       } catch (err) {
         vscode.window.showErrorMessage(`Chat Quote: ${err.message}`);
       }

@@ -13,6 +13,8 @@ that exact part of the answer.
 
 - The quote keeps the answer's original Markdown: bold, inline code, links, lists, code blocks and
   whole table rows, not just the plain text you see.
+- Code highlighted inside a code block is quoted as a code block, without the language tag. If
+  nothing is highlighted in the code block, the whole block is quoted.
 - If nothing is highlighted, the whole answer is quoted.
 - If the original Markdown can't be found, the plain text is quoted and a warning is shown.
 - Your clipboard is restored afterwards.
@@ -24,8 +26,9 @@ VS Code 1.80 or later.
 ## Limitations
 
 Chat Quote uses internal VS Code chat commands (`workbench.action.chat.copyItem`,
-`copyFinalResponse` and `copyAll`) to read chat answers. These are not part of the public API and
-may change in a future VS Code release.
+`copyFinalResponse` and `copyAll`) to read chat answers, and the editor copy command for code
+blocks. The chat commands are not part of the public API and may change in a future VS Code
+release.
 
 ## Build from source
 
@@ -33,7 +36,7 @@ Requires [Node.js](https://nodejs.org/) for packaging.
 
 ```powershell
 npx @vscode/vsce package
-code --install-extension chat-quote-0.0.2.vsix
+code --install-extension chat-quote-0.0.3.vsix
 ```
 
 Use the `.vsix` file name that `vsce` prints, then reload VS Code.

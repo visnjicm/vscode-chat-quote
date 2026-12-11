@@ -2,7 +2,7 @@
   "name": "chat-quote",
   "displayName": "Chat Quote",
   "description": "Quote text you highlight in a GitHub Copilot Chat answer into the chat input, keeping its Markdown.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "visnjicm",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -33,7 +33,15 @@
       {
         "command": "chatQuote.quoteSelection",
         "key": "ctrl+alt+q",
-        "when": "inChat && !inChatInput"
+        "when": "inChat && !inChatInput && !textInputFocus"
+      },
+      {
+        "command": "chatQuote.quoteSelection",
+        "key": "ctrl+alt+q",
+        "when": "inChat && !inChatInput && textInputFocus",
+        "args": {
+          "codeBlock": true
+        }
       }
     ]
   }
